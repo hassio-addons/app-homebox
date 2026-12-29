@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
 ARG HOMEBOX_VERSION="0.26.2"
 
 # Homebox's frontend is a Nuxt application that the backend serves out of its
@@ -88,9 +88,9 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # NGINX faces Ingress and the network; Homebox itself only listens on loopback.
 RUN \
     apk add --no-cache \
-        libavif=1.4.1-r0 \
+        libavif=1.4.2-r0 \
         libheif=1.23.7-r0 \
-        libjxl=0.11.2-r1 \
+        libjxl=0.12.0-r1 \
         libwebp=1.6.0-r0 \
         nginx=1.30.9-r0 \
     \
