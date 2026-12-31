@@ -4,6 +4,9 @@ server {
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     # Homebox answers every request with "X-Frame-Options: DENY", which no
     # iframe survives, and an Ingress panel is an iframe. It is replaced with
     # SAMEORIGIN, which is exactly as far as it needs to go: Ingress serves
@@ -17,9 +20,9 @@ server {
     # the request. Only redirects pointing back at this app are rewritten,
     # which leaves the one to the identity provider itself alone.
     absolute_redirect off;
-    proxy_redirect http://$http_host/ $http_x_ingress_path/;
-    proxy_redirect https://$http_host/ $http_x_ingress_path/;
-    proxy_redirect / $http_x_ingress_path/;
+    proxy_redirect http://$http_host/ $ingress_prefix/;
+    proxy_redirect https://$http_host/ $ingress_prefix/;
+    proxy_redirect / $ingress_prefix/;
 
     # Homebox builds its URLs from the site root, which is the wrong place when
     # Home Assistant hands it out from an Ingress path instead. That path is
@@ -39,11 +42,11 @@ server {
     # Nuxt spends the rest of the session trying to read route rules out of an
     # HTML page.
     sub_filter_once off;
-    sub_filter 'href="/_nuxt/' 'href="$http_x_ingress_path/_nuxt/';
-    sub_filter 'src="/_nuxt/' 'src="$http_x_ingress_path/_nuxt/';
-    sub_filter 'src="/set-theme.js"' 'src="$http_x_ingress_path/set-theme.js"';
-    sub_filter 'SUB_PATH:""' 'SUB_PATH:"$http_x_ingress_path"';
-    sub_filter 'app:{baseURL:"/"' 'app:{baseURL:"$http_x_ingress_path/"';
+    sub_filter 'href="/_nuxt/' 'href="$ingress_prefix/_nuxt/';
+    sub_filter 'src="/_nuxt/' 'src="$ingress_prefix/_nuxt/';
+    sub_filter 'src="/set-theme.js"' 'src="$ingress_prefix/set-theme.js"';
+    sub_filter 'SUB_PATH:""' 'SUB_PATH:"$ingress_prefix"';
+    sub_filter 'app:{baseURL:"/"' 'app:{baseURL:"$ingress_prefix/"';
 
     location / {
         allow   172.30.32.2;
