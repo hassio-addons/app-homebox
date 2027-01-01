@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.1
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.1.0
 ARG HOMEBOX_VERSION="0.27.1"
 
 # Homebox's frontend is a Nuxt application that the backend serves out of its
