@@ -15,15 +15,6 @@ server {
     proxy_hide_header X-Frame-Options;
     add_header X-Frame-Options SAMEORIGIN always;
 
-    # Signing in through an identity provider ends with Homebox sending the
-    # browser to "/home", which it builds from the site root rather than from
-    # the request. Only redirects pointing back at this app are rewritten,
-    # which leaves the one to the identity provider itself alone.
-    absolute_redirect off;
-    proxy_redirect http://$http_host/ $ingress_prefix/;
-    proxy_redirect https://$http_host/ $ingress_prefix/;
-    proxy_redirect / $ingress_prefix/;
-
     # Homebox builds its URLs from the site root, which is the wrong place when
     # Home Assistant hands it out from an Ingress path instead. That path is
     # only known per request, so it is written into the page on the way past.
@@ -51,6 +42,16 @@ server {
     location / {
         allow   172.30.32.2;
         deny    all;
+
+        # Signing in through an identity provider ends with Homebox sending the
+        # browser to "/home", which it builds from the site root rather than
+        # from the request. Only redirects pointing back at this app are
+        # rewritten, which leaves the one to the identity provider itself
+        # alone.
+        absolute_redirect off;
+        proxy_redirect http://$http_host/ $ingress_prefix/;
+        proxy_redirect https://$http_host/ $ingress_prefix/;
+        proxy_redirect / $ingress_prefix/;
 
         proxy_pass http://backend;
     }
