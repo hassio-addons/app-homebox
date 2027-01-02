@@ -67,7 +67,7 @@ RUN \
         ARCH="amd64"; INTERPRETER="/lib/ld-musl-x86_64.so.1"; \
     fi \
     \
-    && cp -r /usr/src/homebox/frontend/.output/public/. \
+    && cp -R /usr/src/homebox/frontend/.output/public/. \
         /usr/src/homebox/backend/app/api/static/public/ \
     \
     && cd /usr/src/homebox/backend \

@@ -33,18 +33,18 @@ export HBOX_OPTIONS_TRUST_PROXY="true"
 export HBOX_OPTIONS_GITHUB_RELEASE_CHECK="false"
 
 # Kept out of the database on purpose; see the init script that makes it.
-HBOX_AUTH_API_KEY_PEPPER=$(</data/homebox/api_key_pepper)
+HBOX_AUTH_API_KEY_PEPPER=$(< /data/homebox/api_key_pepper)
 export HBOX_AUTH_API_KEY_PEPPER
 
 # Homebox has fewer levels of its own, and spells "warning" differently.
 log_level="info"
 case "$(bashio::string.lower "$(bashio::config 'log_level' 'info')")" in
-    trace)              log_level="trace" ;;
-    debug)              log_level="debug" ;;
-    info|notice)        log_level="info" ;;
-    warning)            log_level="warn" ;;
-    error)              log_level="error" ;;
-    fatal)              log_level="fatal" ;;
+    trace) log_level="trace" ;;
+    debug) log_level="debug" ;;
+    info | notice) log_level="info" ;;
+    warning) log_level="warn" ;;
+    error) log_level="error" ;;
+    fatal) log_level="fatal" ;;
 esac
 export HBOX_LOG_LEVEL="${log_level}"
 
